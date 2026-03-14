@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>finanzly - Finanzas inteligentes para siempre</title>
+    <meta name="description" content="Manejo inteligente de tu dinero. finanzly es para quienes quieren retomar el control de sus finanzas personales para siempre.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <header id="main-header">
+        <nav class="container">
+            <div class="logo">finanzly</div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero">Inicio</a></li>
+                <li><a href="#diagnostico">Diagnóstico</a></li>
+                <li><a href="#metas">Metas</a></li>
+                <li><a href="#habitos">Hábitos</a></li>
+                <li><a href="#inversiones">Inversiones</a></li>
+                <li><a href="#seguros">Protégete</a></li>
+                <li><a href="#registro" class="btn-small">Comenzar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- SECCIÓN 1 — HERO -->
+        <section id="hero" class="hero-section">
+            <div class="hero-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+            <div class="container hero-content">
+                <h1 class="reveal-text">¡Manejo inteligente de tu <span class="highlight">dinero!</span></h1>
+                <p class="reveal-text delay-1">finanzly es para quienes quieren <span class="underline">retomar</span> el control de sus finanzas personales para siempre.</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2 — DIAGNÓSTICO FINANCIERO -->
+        <section id="diagnostico" class="section diagnosis-section">
+            <div class="container diagnosis-centered">
+                <div class="diagnosis-content scroll-reveal text-center">
+                    <h2>¿Sabes cómo están tus <span class="highlight">finanzas?</span></h2>
+                    <p>En finanzly creemos que el primer paso para empezar a retomar el control de tu dinero es saber cómo estás manejando tus finanzas. Por eso, hemos diseñado algo para ti:</p>
+                    <div class="diagnosis-cta">
+                        <a href="javascript:void(0)" class="btn-primary large" onclick="openDiagnosis()">Diagnóstico Finanzly express</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- SECCIÓN 3 — METAS DE VIDA -->
+        <section id="metas" class="section goals-section">
+            <div class="container text-center">
+                <p class="intro-text scroll-reveal">Ya sabes cómo están tus finanzas.</p>
+                <h2 class="scroll-reveal">¿Con qué sueñas?</h2>
+                <p class="sub-text scroll-reveal">Recuerda: el dinero es un medio, no un fin en sí mismo. Por eso es importante que aprendas a identificar primero cuáles son tus metas u objetivos vitales.</p>
+                
+                <div class="goals-grid">
+                    <div class="goal-block scroll-reveal" data-goal="corto">
+                        <h3>Corto plazo</h3>
+                        <ul class="goal-list">
+                            <li>Ir de paseo al pueblo de mis padres</li>
+                            <li>Hacer un curso de inglés</li>
+                            <li>Comprar una laptop</li>
+                        </ul>
+                    </div>
+                    <div class="goal-block scroll-reveal" data-goal="mediano">
+                        <h3>Mediano plazo</h3>
+                        <ul class="goal-list">
+                            <li>Cambiar la moto</li>
+                            <li>Viajar al exterior</li>
+                            <li>Terminar de estudiar</li>
+                        </ul>
+                    </div>
+                    <div class="goal-block scroll-reveal" data-goal="largo">
+                        <h3>Largo plazo</h3>
+                        <ul class="goal-list">
+                            <li>Comprar una casa para mi familia</li>
+                            <li>Iniciar mi propio negocio</li>
+                            <li>Terminar de pagar la hipoteca</li>
+                            <li>Pagar la universidad de mis hijos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- DIAGNÓSTICO FINANZLY PLUS AHORA EN METAS -->
+                <div id="diagnostico-plus" class="footer-forms-grid" style="margin-top: 80px; text-align: left;">
+                    <div class="form-block scroll-reveal" style="max-width: 800px; margin: 0 auto; width: 100%;">
+                        <div style="margin-bottom: 30px; text-align: center;">
+                            <h2>Diagnóstico <span class="highlight">Finanzly Plus</span></h2>
+                            <p style="color: #666; font-size: 1.1rem; margin-top: 15px;">En finanzly creemos que para acercarte a tus metas debes analizar más en detalle distintos aspectos de tus finanzas. Por eso creamos para ti Diagnóstico Finanzly Plus. Te invitamos a probarlo. Sin costo!</p>
+                        </div>
+                        <form action="https://formspree.io/f/xreykrpb" method="POST" id="form-diagnostico-plus" class="diagnostico-grid-form">
+                            <div class="diag-form-grid">
+                                <!-- Bloque 1: Ingresos -->
+                                <div class="diag-form-card">
+                                    <h4 class="diag-card-title"><span class="icon">📈</span> Ingresos</h4>
+                                    <div class="input-group">
+                                        <label>Salario mensual (neto)</label>
+                                        <div class="input-prefix">
+                                            <span>$</span>
+                                            <input type="text" inputmode="numeric" class="currency-input" name="ingreso_mensual" placeholder="0" required>
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Otros ingresos adicionales</label>
+                                        <div class="input-prefix">
+                                            <span>$</span>
+                                            <input type="text" inputmode="numeric" class="currency-input" name="ingreso_adicional" placeholder="0">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Bloque 2: Gastos -->
+                                <div class="diag-form-card">
+                                    <h4 class="diag-card-title"><span class="icon">📉</span> Gastos</h4>
+                                    <div class="input-group">
+                                        <label>Gastos fijos (Arriendo, servicios...)</label>
+                                        <div class="input-prefix">
+                                            <span>$</span>
+                                            <input type="text" inputmode="numeric" class="currency-input" name="gasto_fijo" placeholder="0" required>
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Gastos variables (Comida, ocio...)</label>
+                                        <div class="input-prefix">
+                                            <span>$</span>
+                                            <input type="text" inputmode="numeric" class="currency-input" name="gasto_variable" placeholder="0" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Bloque 3: Patrimonio y Deudas -->
+                                <div class="diag-form-card">
+                                    <h4 class="diag-card-title"><span class="icon">🏢</span> Patrimonio y Deudas</h4>
+                                    <div class="input-group">
+                                        <label>Ahorros actuales</label>
+                                        <div class="input-prefix">
+                                            <span>$</span>
+                                            <input type="text" inputmode="numeric" class="currency-input" name="ahorro_actual" placeholder="0" required>
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Total deudas</label>
+                                        <div class="input-prefix">
+                                            <span>$</span>
+                                            <input type="text" inputmode="numeric" class="currency-input" name="total_deuda" placeholder="0" required>
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Tipo de deuda dominante</label>
+                                        <select name="tipo_deuda" required>
+                                            <option value="Ninguna">Ninguna</option>
+                                            <option value="Tarjetas de crédito">Tarjetas de crédito</option>
+                                            <option value="Crédito de consumo/libre inversión">Crédito de consumo/libre inversión</option>
+                                            <option value="Crédito hipotecario/vehículo">Crédito hipotecario/vehículo</option>
+                                            <option value="Préstamos informales">Préstamos informales (Gota a gota, familiares)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Bloque 4: Objetivos y Banco -->
+                                <div class="diag-form-card">
+                                    <h4 class="diag-card-title"><span class="icon">🎯</span> Objetivos y Banco</h4>
+                                    <div class="input-group">
+                                        <label>Nombre de tu banco principal</label>
+                                        <select name="banco_principal" required>
+                                            <option value="" disabled selected>Selecciona tu banco</option>
+                                            <option value="Bancolombia">Bancolombia</option>
+                                            <option value="Davivienda">Davivienda</option>
+                                            <option value="Banco de Bogotá">Banco de Bogotá</option>
+                                            <option value="NuBank">NuBank</option>
+                                            <option value="Lulo Bank">Lulo Bank</option>
+                                            <option value="BBVA">BBVA</option>
+                                            <option value="Otro">Otro</option>
+                                        </select>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>¿Cuál es tu principal objetivo financiero?</label>
+                                        <select name="plazo_objetivo" required>
+                                            <option value="Corto plazo (Menos de 1 año)">Corto plazo (Menos de 1 año)</option>
+                                            <option value="Mediano plazo (1 a 5 años)">Mediano plazo (1 a 5 años)</option>
+                                            <option value="Largo plazo (Más de 5 años)">Largo plazo (Más de 5 años)</option>
+                                        </select>
+                                    </div>
+                                    <div class="input-group" style="margin-top: 10px;">
+                                        <select name="tipo_objetivo" required>
+                                            <option value="" disabled selected>Selecciona un objetivo</option>
+                                            <option value="Salir de deudas">Salir de deudas</option>
+                                            <option value="Crear fondo de emergencia">Crear fondo de emergencia</option>
+                                            <option value="Ahorrar para vivienda/vehículo">Ahorrar para vivienda/vehículo</option>
+                                            <option value="Empezar a invertir">Empezar a invertir</option>
+                                            <option value="Libertad financiera">Alcanzar libertad financiera</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div style="text-align: center; margin-top: 30px;">
+                                <button type="submit" class="btn-primary large" style="min-width: 300px; font-size: 1.2rem;">Analizar mis Finanzas</button>
+                            </div>
+
+                            <!-- Contenedor para resultados (Oculto por defecto) -->
+                            <div id="diagnostico-feedback" style="display: none; margin-top: 40px; padding: 30px; background: #f8f9fe; border-radius: 20px; border: 1px solid rgba(126, 70, 226, 0.1);">
+                                <h3 style="color: var(--dark); margin-bottom: 20px; text-align: center; font-size: 1.8rem;">Tus Resultados y Recomendaciones</h3>
+                                <div id="feedback-content" style="display: flex; flex-direction: column; gap: 20px; text-align: left;">
+                                    <!-- Aquí se inyectarán los resultados -->
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SECCIÓN 4 — HÁBITOS FINANCIEROS -->
+        <section id="habitos" class="section habits-section">
+            <div class="container">
+                <div class="text-center mb-60">
+                    <h2 class="scroll-reveal">Tener mejores <span class="highlight">hábitos financieros</span></h2>
+                    <p class="sub-text scroll-reveal">Para lograr todas esas metas es necesario una sola cosa: Tener mejores hábitos financieros.</p>
+                </div>
+                
+                <div class="habits-container">
+                    <div class="habit-block scroll-reveal">
+                        <div class="habit-front">
+                            <h3>Hábitos de gasto</h3>
+                            <div class="habit-icon">💸</div>
+                        </div>
+                        <div class="habit-back">
+                            <p>"No se trata de gastar menos, sino de gastar mejor."</p>
+                        </div>
+                    </div>
+                    <div class="habit-block scroll-reveal">
+                        <div class="habit-front">
+                            <h3>Hábitos de ahorro</h3>
+                            <div class="habit-icon">🐷</div>
+                        </div>
+                        <div class="habit-back">
+                            <p>"El ahorro no es lo que sobra, es lo que decides priorizar."</p>
+                        </div>
+                    </div>
+                    <div class="habit-block scroll-reveal">
+                        <div class="habit-front">
+                            <h3>Hábitos de deuda</h3>
+                            <div class="habit-icon">💳</div>
+                        </div>
+                        <div class="habit-back">
+                            <p>"Las deudas pueden ser una herramienta o una trampa."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5 — INVERSIONES -->
+        <section id="inversiones" class="section investments-section">
+            <div class="container">
+                <div class="text-center mb-60">
+                    <p class="intro-text scroll-reveal">El juego de las inversiones</p>
+                    <h2 class="scroll-reveal">¿El juego solo para los más ricos?</h2>
+                    <p class="sub-text scroll-reveal">Manejar inteligentemente tu dinero no solo se trata de aprender a gastar, ahorrar y endeudarse bien. También se trata de como, paso a paso, te conviertes en un inversor inteligente. Porque la realidad es una sola: las inversiones ya no son un lujo al que puede acceder exclusivamente la gente muy rica. Son necesarias para construir mi futuro financiero soñado.</p>
+                </div>
+
+                <div class="investments-grid">
+                    <!-- Renta Fija -->
+                    <div class="investment-col scroll-reveal">
+                        <h3 class="col-title">Renta fija</h3>
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">Bonos</div>
+                                <div class="flip-card-back">Instrumentos de deuda emitidos por entidades públicas o privadas.</div>
+                            </div>
+                        </div>
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">CDT</div>
+                                <div class="flip-card-back">Certificado de Depósito a Término con rentabilidad garantizada.</div>
+                            </div>
+                        </div>
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">Fondos conservadores</div>
+                                <div class="flip-card-back">Diversificación en activos de bajo riesgo y alta liquidez.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Renta Variable -->
+                    <div class="investment-col scroll-reveal">
+                        <h3 class="col-title">Renta variable</h3>
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">Acciones</div>
+                                <div class="flip-card-back">Participación en la propiedad de una empresa con potencial de crecimiento.</div>
+                            </div>
+                        </div>
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">ETFs</div>
+                                <div class="flip-card-back">Fondos que cotizan en bolsa y replican un índice o sector.</div>
+                            </div>
+                        </div>
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">Fondos de inversión</div>
+                                <div class="flip-card-back">Gestión profesional de capital en diversos activos financieros.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activos Alternativos -->
+                    <div class="investment-col scroll-reveal">
+                        <h3 class="col-title">Activos alternativos</h3>
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">Criptomonedas</div>
+                                <div class="flip-card-back">Activos digitales basados en tecnología blockchain.</div>
+                            </div>
+                        </div>
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">Inversión inmobiliaria</div>
+                                <div class="flip-card-back">Generación de rentas o valorización a través de bienes raíces.</div>
+                            </div>
+                        </div>
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">F. Capital Riesgo / Arte</div>
+                                <div class="flip-card-back">Inversiones en startups o activos físicos de colección.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SECCIÓN 6 — PLATAFORMAS DE INVERSIÓN -->
+        <section id="plataformas" class="section platforms-section">
+            <div class="container">
+                <div class="text-center mb-60">
+                    <h2 class="scroll-reveal">Plataformas para comenzar a invertir</h2>
+                </div>
+                <div class="platforms-grid">
+                    <div class="platform-card scroll-reveal">
+                        <div class="platform-logo">hapi</div>
+                        <p>Invierte en la bolsa de valores de EE.UU. de forma segura y sin comisiones desde Latinoamérica.</p>
+                        <a href="https://hapi.trade/" target="_blank" class="btn-outline">Explorar</a>
+                    </div>
+                    <div class="platform-card scroll-reveal">
+                        <div class="platform-logo">Trii</div>
+                        <p>Invierte en la bolsa local y global de forma fácil, sin complicaciones.</p>
+                        <a href="https://trii.co/" target="_blank" class="btn-outline">Explorar</a>
+                    </div>
+                    <div class="platform-card scroll-reveal">
+                        <div class="platform-logo">Tyba</div>
+                        <p>Tu aliado para invertir en fondos de inversión con montos mínimos bajos.</p>
+                        <a href="https://tyba.com.co/" target="_blank" class="btn-outline">Explorar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 7 — SEGUROS -->
+        <section id="seguros" class="section insurance-section">
+            <div class="container">
+                <div class="text-center mb-60">
+                    <p class="intro-text scroll-reveal">Los seguros no son un juego</p>
+                    <h2 class="scroll-reveal">¿Si todos vamos a estar muertos algún día, para qué seguros?</h2>
+                    <p class="sub-text scroll-reveal">Construir un futuro financiero soñado pasa por aprender a protegerse inteligentemente de los riesgos a los que estamos expuestos. Aprende como proteger lo más valioso que tienes y a navegar con confianza en un entorno donde otros dudan.</p>
+                </div>
+                
+                <div class="insurance-wheel-container scroll-reveal">
+                    <div class="insurance-wheel">
+                        <div class="wheel-item" data-info="Protección financiera para tu familia en caso de imprevistos grave."><span>Vida</span></div>
+                        <div class="wheel-item" data-info="Acceso a servicios médicos de calidad y protección ante gastos de salud."><span>Salud</span></div>
+                        <div class="wheel-item" data-info="Protege tu hogar y tus bienes ante robos, incendios o daños."><span>Hogar</span></div>
+                        <div class="wheel-item" data-info="Seguridad económica en periodos de transición laboral."><span>Empleo</span></div>
+                        <div class="wheel-item" data-info="Bienestar y atención médica para los integrantes más peludos de la familia."><span>Mascotas</span></div>
+                        <div class="wheel-center">
+                            <span>Seguros</span>
+                        </div>
+                    </div>
+                    <div class="insurance-info" id="insurance-detail">
+                        Pasa el cursor sobre una categoría para ver su importancia.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 8 — REGISTRO EN LA APP -->
+        <section id="registro" class="section register-section">
+            <div class="container footer-forms-grid">
+                <div class="form-block scroll-reveal">
+                    <h3>Comienza a construir mejores hábitos financieros</h3>
+                    <form id="app-register">
+                        <div class="input-group">
+                            <input type="text" placeholder="Nombre" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" placeholder="Email" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" placeholder="Contraseña" required>
+                        </div>
+                        <button type="submit" class="btn-primary full-width">Crear mi cuenta</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer id="main-footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <div class="logo">finanzly</div>
+                <p>Haz parte de la comunidad que quiere retomar el control de sus finanzas para siempre más grande de Latinoamérica.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>Compañía</h4>
+                    <a href="#">Términos y condiciones</a>
+                    <a href="#">Privacidad</a>
+                    <a href="#">Contacto</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Síguenos</h4>
+                    <div class="social-links">
+                        <a href="#">LinkedIn</a>
+                        <a href="#">Instagram</a>
+                        <a href="#">Twitter</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 finanzly. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL DIAGNÓSTICO 360 -->
+    <div id="diagnosis-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeDiagnosis()">&times;</span>
+            
+            <div id="diagnosis-stepper">
+                <div class="stepper-header">
+                    <h2>Diagnóstico <span class="highlight">Finanzly express</span></h2>
+                    <div class="progress-container">
+                        <div id="diagnosis-progress-bar" class="progress-bar"></div>
+                    </div>
+                    <p id="step-indicator">Paso 1 de 15</p>
+                </div>
+
+                <div id="question-container" class="question-container">
+                    <!-- Dynamic content -->
+                </div>
+
+                <div class="stepper-footer">
+                    <button id="prev-btn" class="btn-secondary" onclick="prevStep()" style="display:none;">Anterior</button>
+                    <button id="next-btn" class="btn-primary" onclick="nextStep()" disabled>Siguiente</button>
+                </div>
+            </div>
+
+            <div id="diagnosis-results" style="display:none;">
+                <div class="results-header text-center">
+                    <h2 id="result-profile-title">¡Eres un Maestro Financiero!</h2>
+                    <p id="result-profile-desc">Has demostrado un gran control sobre tus finanzas. ¡Sigue así!</p>
+                </div>
+
+                <div class="results-grid">
+                    <div class="result-category-card" data-cat="Ahorro">
+                        <div class="cat-header">
+                            <span class="cat-icon">💰</span>
+                            <h4>Ahorro</h4>
+                        </div>
+                        <div class="cat-traffic-light"></div>
+                        <p class="cat-feedback"></p>
+                    </div>
+                    <div class="result-category-card" data-cat="Gasto">
+                        <div class="cat-header">
+                            <span class="cat-icon">💸</span>
+                            <h4>Gasto</h4>
+                        </div>
+                        <div class="cat-traffic-light"></div>
+                        <p class="cat-feedback"></p>
+                    </div>
+                    <div class="result-category-card" data-cat="Deuda">
+                        <div class="cat-header">
+                            <span class="cat-icon">💳</span>
+                            <h4>Deuda</h4>
+                        </div>
+                        <div class="cat-traffic-light"></div>
+                        <p class="cat-feedback"></p>
+                    </div>
+                    <div class="result-category-card" data-cat="Inversión">
+                        <div class="cat-header">
+                            <span class="cat-icon">📈</span>
+                            <h4>Inversión</h4>
+                        </div>
+                        <div class="cat-traffic-light"></div>
+                        <p class="cat-feedback"></p>
+                    </div>
+                    <div class="result-category-card" data-cat="Protección">
+                        <div class="cat-header">
+                            <span class="cat-icon">🛡️</span>
+                            <h4>Protección</h4>
+                        </div>
+                        <div class="cat-traffic-light"></div>
+                        <p class="cat-feedback"></p>
+                    </div>
+                </div>
+
+                <div class="results-footer text-center">
+                    <button class="btn-primary" onclick="closeDiagnosis()">Volver al inicio</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbase Widget -->
+    <script>
+    (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="OVQSqVQ1tuCjijtxmeTX_";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>
